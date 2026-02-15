@@ -23,7 +23,7 @@ app.set('view engine', 'ejs');
 
 // routing path
 app.get('/', function (req, res) {
-    res.render("home");
+    res.render("home", { });
 })
 
 app.get('/create', function (req, res) {

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        a {
+            color: rgb(77, 90, 225)
+        }
+    </style>
+</head>
+<body>
+    <h1>User Detail</h1>
+    <p><b>ID: </b><%= data.id%></p>
+    <p><b>First Name: </b><%= data.first_name%></p>
+    <p><b>Last Name: </b><%= data.last_name%></p>
+    <p><b>Username: </b><%= data.username%></p>
+    <p><b>Email: </b><%= data.email%></p>
+    <a href="/">Back to Users List</a>
+</body>
+</html>

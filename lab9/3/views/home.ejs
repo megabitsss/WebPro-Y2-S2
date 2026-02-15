@@ -1,0 +1,60 @@
+<%
+const statusTH = {
+    waiting: "รอดำเนินการ",
+    preparing: "กำลังจัดส่ง",
+    finished: "จัดส่งแล้ว",
+    canceled: "ยกเลิก"
+};
+%>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homepage</title>
+</head>
+<body>
+    <h1>📦 ระบบติดตามคำสั่งซื้อ</h1>
+    <form method="GET" action="/buy">
+        <input type="text" placeholder="ชื่อลูกค้า" name="cus_name">
+        <input type="text" placeholder="รายการสินค้า" name="prod_name">
+        <input type="text" placeholder="ที่อยู่" name="address"><br>
+        <input type="text" placeholder="เบอร์โทร" name="phone">
+        <button type="submit">เพิ่มคำสั่งซื้อ</button>
+    </form>
+    <hr>
+    <h2>รายการคำสั่งซื้อ</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>ลูกค้า</th>
+            <th>สินค้า</th>
+            <th>สถานะ</th>
+            <th>เปลี่ยนสถานะ</th>
+        </tr>
+        <% data.forEach( (item) => { %>
+            <tr>
+                <td><%=item.CusID%></td>
+                <td><%=item.CusName%></td>
+                <td><%=item.ProductName%></td>
+                <td><%=item.Status%></td>
+                <td>
+                    <form method="GET" action="/changeStatus">
+                        <input type="hidden" name="id" value="<%=item.CusID%>">
+                        <!-- name เป็นชื่อ key ที่จะส่งไป และสถานะเป็น value { name: "finished" } -->
+                        <select name="status">
+                            <option value="waiting">รอดำเนินการ</option>
+                            <option value="preparing">กำลังจัดส่ง</option>
+                            <option value="finished">จัดส่งแล้ว</option>
+                            <option value="canceled">ยกเลิก</option>
+                        </select>
+                    <button type="submit">อัปเดต</button>
+                    </form>
+
+                </td>
+            </tr>
+        <% }) %>
+    </table>
+</body>
+</html>

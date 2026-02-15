@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homepage</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <h1>Questions</h1>
+    <% data.forEach( (item, index) => { %>
+        <h3><%=`${item.QID}. ${item.Stem}`%></h3>
+        <input type="radio" name=<%=item.QID%> id="<%=item.Alt_A%>">
+        <label for="<%=item.Alt_A%>" > <%= item.Alt_A %> </label><br>
+
+        <input type="radio" name=<%=item.QID%> id="<%=item.Alt_B%>">
+        <label for="<%=item.Alt_B%>" > <%= item.Alt_B %> </label><br>
+
+        <input type="radio" name=<%=item.QID%> id="<%=item.Alt_C%>">
+        <label for="<%=item.Alt_C%>" > <%= item.Alt_C%> </label><br>
+
+        <input type="radio" name=<%=item.QID%> id="<%=item.Alt_D%>">
+        <label for="<%=item.Alt_D%>" > <%= item.Alt_D %> </label><br>
+    <% }); %>
+</body>
+</html>
