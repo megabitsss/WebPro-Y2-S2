@@ -13,48 +13,115 @@ const statusTH = {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Homepage</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 5px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 50%;
+        }
+
+        button.add {
+            color: white;
+            background-color: rgb(9, 127, 9);
+            border: none;
+        }
+
+        button.update {
+            color: white;
+            background-color: rgb(22, 67, 144);
+            border: none;
+        }
+
+        button.add:hover {
+            background-color: rgb(59, 168, 59);
+            cursor: pointer;
+        }
+
+        button.update:hover {
+            background-color: rgb(51, 108, 207);
+            cursor: pointer;
+        }
+
+        hr {
+            width: 100%;
+        }
+
+        h2 {
+            margin: 0px;
+            margin-bottom: 10px;
+        }
+
+        .inputForm {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+    </style>
 </head>
 <body>
-    <h1>📦 ระบบติดตามคำสั่งซื้อ</h1>
-    <form method="GET" action="/buy">
-        <input type="text" placeholder="ชื่อลูกค้า" name="cus_name">
-        <input type="text" placeholder="รายการสินค้า" name="prod_name">
-        <input type="text" placeholder="ที่อยู่" name="address"><br>
-        <input type="text" placeholder="เบอร์โทร" name="phone">
-        <button type="submit">เพิ่มคำสั่งซื้อ</button>
-    </form>
-    <hr>
-    <h2>รายการคำสั่งซื้อ</h2>
-    <table>
-        <tr>
-            <th>ID</th>
-            <th>ลูกค้า</th>
-            <th>สินค้า</th>
-            <th>สถานะ</th>
-            <th>เปลี่ยนสถานะ</th>
-        </tr>
-        <% data.forEach( (item) => { %>
-            <tr>
-                <td><%=item.CusID%></td>
-                <td><%=item.CusName%></td>
-                <td><%=item.ProductName%></td>
-                <td><%=item.Status%></td>
-                <td>
-                    <form method="GET" action="/changeStatus">
-                        <input type="hidden" name="id" value="<%=item.CusID%>">
-                        <!-- name เป็นชื่อ key ที่จะส่งไป และสถานะเป็น value { name: "finished" } -->
-                        <select name="status">
-                            <option value="waiting">รอดำเนินการ</option>
-                            <option value="preparing">กำลังจัดส่ง</option>
-                            <option value="finished">จัดส่งแล้ว</option>
-                            <option value="canceled">ยกเลิก</option>
-                        </select>
-                    <button type="submit">อัปเดต</button>
-                    </form>
+    <div class="container">
+        <h1>📦 ระบบติดตามคำสั่งซื้อ</h1>
+        <form method="GET" action="/buy" class="inputForm">
+            <div class="row">
+                <input type="text" placeholder="ชื่อลูกค้า" name="cus_name">
+                <input type="text" placeholder="รายการสินค้า" name="prod_name">
+                <input type="text" placeholder="ที่อยู่" name="address">
+            </div>
+            <div>
+                <input type="text" placeholder="เบอร์โทร" name="phone">
+                <button type="submit" class="add">เพิ่มคำสั่งซื้อ</button>
+            </div>
+        </form>
+        <hr>
+        <div>
+            <h2>รายการคำสั่งซื้อ</h2>
+            <table>
+                <tr>
+                    <th>ID</th>
+                    <th>ลูกค้า</th>
+                    <th>สินค้า</th>
+                    <th>สถานะ</th>
+                    <th>เปลี่ยนสถานะ</th>
+                </tr>
+                <% data.forEach( (item) => { %>
+                    <tr>
+                        <td><%=item.CusID%></td>
+                        <td><%=item.CusName%></td>
+                        <td><%=item.ProductName%></td>
+                        <td><%=statusTH[item.Status]%></td>
+                        <td>
+                            <form method="GET" action="/changeStatus">
+                                <input type="hidden" name="id" value="<%=item.CusID%>">
+                                <!-- name เป็นชื่อ key ที่จะส่งไป และสถานะเป็น value { name: "finished" } -->
+                                <select name="status">
+                                    <option value="waiting" <%= item.Status === "waiting" ? "selected" : "" %> >รอดำเนินการ</option>
+                                    <option value="preparing" <%= item.Status === "preparing" ? "selected" : "" %> >กำลังจัดส่ง</option>
+                                    <option value="finished" <%= item.Status === "finished" ? "selected" : "" %> >จัดส่งแล้ว</option>
+                                    <option value="canceled"<%= item.Status === "canceled" ? "selected" : "" %> >ยกเลิก</option>
+                                </select>
+                            <button type="submit" class="update">อัปเดต</button>
+                            </form>
 
-                </td>
-            </tr>
-        <% }) %>
-    </table>
+                        </td>
+                    </tr>
+                <% }) %>
+            </table>
+        </div>
+        <hr>
+    </div>
 </body>
 </html>

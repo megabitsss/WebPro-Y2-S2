@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <style>
+        body {
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        th {
+            background-color: rgb(53, 105, 227);
+            color: white;
+        }
+
+        th, td {
+            border: rgb(236, 233, 233) 2px solid;
+        }
+    </style>
+</head>
+<body>
+    <h1>Book Store</h1>
+    <table class="table table-striped">
+        <tr>
+            <th>ID</th>
+            <th>Book name</th>
+            <th>Description</th>
+            <th>Price</th>
+            <th>Amount</th>
+        </tr>
+        <% data.forEach(item => { %>
+            <tr>
+                <td> <%= item.id %> </td>
+                <td> <%= item.name %> </td>
+                <td> <%= item.description %> </td>
+                <td> <%= item.price %> </td>
+                <td> <%= item.amount %> </td>
+            </tr>
+        <% }); %>
+    </table>
+</body>
+</html>

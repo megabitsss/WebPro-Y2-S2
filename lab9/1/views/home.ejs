@@ -4,8 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Homepage</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
     <style>
-        body {
+        /* body {
             font-family: Arial, Helvetica, sans-serif;
         }
 
@@ -24,12 +27,12 @@
             background-color: black;
             padding: 6px;
             border-radius: 6px;
-        }
+        } */
     </style>
 </head>
 <body>
     <h1>User List</h1>
-    <table>
+    <table class="table table-striped">
         <tr>
             <th>ID</th>
             <th>First Name</th>
@@ -45,7 +48,7 @@
                 <td> <%= item.last_name %> </td>
                 <td> <%= item.username %> </td>
                 <td> <%= item.email %> </td>
-                <td><a href="/detail/<%=item.id%>">Detail</a></td>
+                <td><a href="/detail/<%=item.id%>" class="btn btn-primary">Detail</a></td>
             </tr>
             <% }); %>
     </table>

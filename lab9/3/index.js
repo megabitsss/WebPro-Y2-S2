@@ -18,12 +18,12 @@ let db = new sqlite3.Database("customers.db", (err) => {
                     Address VARCHAR(50) NOT NULL,
                     Phone VARCHAR(10) NOT NULL,
                     Status VARCHAR(10) NOT NULL)`
-    console.log('Successfully connected to database..');
     db.run(create, (err) => {
         if (err) {
             return console.error('Error creating table')
         }
     });
+    console.log('Successfully connected to database..');
 });
 
 //Static Resources
@@ -46,7 +46,7 @@ app.get('/buy', (req, res) => {
     const sql = `INSERT INTO customers(CusName, ProductName, Address, Phone, Status)
                 VALUES(?, ?, ?, ?, ?)`;
     const { cus_name, prod_name, address, phone } = req.query;
-    db.run(sql, [cus_name, prod_name, address, phone, "รอดำเนินการ"], (err, rows) => {
+    db.run(sql, [cus_name, prod_name, address, phone, "waiting"], (err, rows) => {
         if (err) {
             return console.error(err);
         }
